@@ -2,51 +2,51 @@
 
 **The missing trust and risk infrastructure for multi-agent systems.**
 
-Forge provides bonding, reputation scoring, escrow, and performance guarantees for autonomous agents and the companies that run them. Built to sit on top of the [Vesper Orchestrator](https://github.com/BobbyLXwxtx/vesper-orchestrator).
+Forge provides bonding, reputation scoring, escrow, and performance guarantees for autonomous agents. Built to sit on top of the [Vesper Orchestrator](https://github.com/BobbyLXwxtx/vesper-orchestrator).
 
-## Why Forge exists
+## Quick Use
 
-When agents control real capital, make customer-facing decisions, or operate critical workflows, someone has to underwrite the risk. Traditional insurance and legal contracts do not move at agent speed. Forge does.
+```python
+from forge import ForgeService
 
-## Core Offerings (MVP scope)
+svc = ForgeService()
 
-1. **Agent Performance Bonds**  
-   Stake or purchase a bond that is released or slashed based on verifiable task outcomes.
+# Issue a performance bond
+bond = svc.issue_bond(
+    agent_id="research_agent",
+    amount_cents=50000,          # $500
+    purpose="Guarantee research quality for client deliverable",
+    conditions=["Output must pass confidence threshold 0.8"],
+)
 
-2. **Reputation Protocol**  
-   On-chain / signed off-chain reputation scores for agents and agent teams (success rate, confidence calibration, dispute history).
+# Record reputation events
+svc.record_event("research_agent", score_delta=0.1, reason="High-quality report delivered")
+svc.record_event("research_agent", score_delta=-0.2, reason="Missed deadline")
 
-3. **Escrow & Dispute Resolution**  
-   Hold funds or deliverables until multi-party conditions (including agent attestations) are met.
+# Compute risk
+risk = svc.compute_risk_score("research_agent")
+print(risk.recommendation)   # allow | review | block
 
-4. **Risk Scoring API**  
-   Real-time risk score for any agent or multi-agent workflow before it is allowed to act.
+# Log autonomous assumptions (Decision Authority)
+svc.log_assumption(
+    reason="Missing explicit validation rule",
+    decision="Use existing customer validation standard",
+    confidence=0.87,
+    source="Customer ADR 14",
+)
+```
 
-## Relationship to Vesper
+## Models
 
-- Vesper Orchestrator = the runtime that runs the agents
-- Forge = the risk and trust layer that makes those agents safe to deploy with real money and real customers
+- `Bond` / `BondStatus`
+- `AgentReputation` / `ReputationEvent`
+- `Assumption`
+- `RiskScore`
+- `ForgeService` (in-memory MVP)
 
-Agents registered in Vesper can optionally register with Forge for bonding and reputation.
+## Status
 
-## Current Status (2026-11-29)
-
-- Product definition and architecture: live
-- Repository initialized
-- Next concrete steps:
-  - Minimal bond + reputation data model
-  - Simple API for bond issuance and claim
-  - Integration hooks into Vesper Orchestrator
-  - Stripe / crypto payment rails for bond collateral
-
-## Commercial Intent
-
-Forge is intended as a second sellable product under the Vesper umbrella. Pricing will be usage-based (per bond, per risk score, per dispute) plus enterprise licensing.
-
-## License
-
-All rights reserved until a formal open-source or dual-license decision is published.
-
----
+- Data models + simple service: live
+- Next: persistence, API endpoints, integration with Vesper runtime, real collateral rails
 
 Part of the Vesper Autonomous Enterprise system.
