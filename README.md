@@ -4,6 +4,12 @@
 
 Forge provides bonding, reputation scoring, escrow, and performance guarantees for autonomous agents. Built to sit on top of the [Vesper Orchestrator](https://github.com/BobbyLXwxtx/vesper-orchestrator).
 
+## Install
+
+```bash
+pip install -e .
+```
+
 ## Quick Use
 
 ```python
@@ -42,11 +48,14 @@ svc.log_assumption(
 - `AgentReputation` / `ReputationEvent`
 - `Assumption`
 - `RiskScore`
-- `ForgeService` (in-memory MVP)
+- `ForgeService` (in-memory)
+- `SQLiteForgeService` (file-backed)
 
 ## Status
 
-- Data models + simple service: live
-- Next: persistence, API endpoints, integration with Vesper runtime, real collateral rails
+- Data models + in-memory service: live
+- SQLite persistence (`SQLiteForgeService`): live
+- Used by the Vesper combined CLI and FastAPI demo
+- Public site: https://bobbylxwxtx.github.io/vesper-landing/
 
 Part of the Vesper Autonomous Enterprise system.
